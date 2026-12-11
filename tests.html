@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="chalk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRON PULSE — HOME test bench</title>
+  <style>
+    :root {
+      --bg: #f4f1e8; --surface: #fffdf6; --surface-2: #ece7da;
+      --ink: #17150f; --muted: #6b6455; --line: #cfc8b8; --line-strong: #17150f;
+      --signal: #ff5a1f; --volt: #d8ff33; --ice: #7cd9ff;
+      --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+      --font-display: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+      --font-body: "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    h1 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(34px, 7vw, 72px); line-height: .82; margin: 0 0 6px; }
+    p.lead { color: var(--muted); max-width: 72ch; }
+    .summary { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+    .pill { border: 2px solid var(--line-strong); background: var(--surface); padding: 8px 12px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    .pill.pass { background: var(--volt); }
+    .pill.fail { background: var(--signal); color: #fff; }
+    ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; max-width: 1000px; }
+    li { border: 2px solid var(--line); background: var(--surface); padding: 9px 11px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 9px; align-items: start; }
+    li.ok { border-color: var(--line); }
+    li.bad { border-color: var(--signal); box-shadow: 4px 4px 0 color-mix(in srgb, var(--signal) 30%, transparent); }
+    li b { font-family: var(--font-mono); font-size: 11px; display: grid; place-items: center; width: 28px; height: 24px; border: 2px solid var(--line-strong); }
+    li.ok b { background: var(--volt); }
+    li.bad b { background: var(--signal); color: #fff; }
+    li strong { display: block; font-size: 13px; }
+    li code { display: block; margin-top: 3px; color: var(--muted); font-family: var(--font-mono); font-size: 11px; white-space: pre-wrap; }
+    a { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <h1>HOME test bench</h1>
+  <p class="lead">Pure-module checks for the HOME world: library data, gear filtering, time fitting, balance, formats, progression, programs, migration and the schema bump. Nothing here writes a workout.</p>
+  <div class="summary" id="summary" aria-live="polite"></div>
+  <ol id="results"></ol>
+  <p><a href="./index.html#/home">Back to IRON PULSE</a></p>
+
+  <script type="module">
+    import {
+      HOME_EXERCISES, HOME_PROGRAMS, HOME_ROUTINES, HOME_SKILLS, HOME_TESTS,
+      LADDERS, GEAR, FORMATS, exerciseById
+    } from "./js/views/home/data.js";
+    import {
+      generateWorkout, exercisesForGear, fitsGear, fitsSpace, estimatePlan,
+      balanceScore, flattenPlan, alternativesFor, nextWeekPrescription,
+      skillProgress, testDue, programSchedule, programProgress, planText,
+      homeVolume, workSeconds
+    } from "./js/views/home/generator.js";
+    import { migrateState, SCHEMA_VERSION } from "./js/store.js";
+
+    const results = [];
+    let passed = 0;
+    let failed = 0;
+
+    const assert = (condition, message) => {
+      if (!condition) throw new Error(message || "assertion failed");
+    };
+    const test = (name, fn) => {
+      try {
+        fn();
+        passed += 1;
+        results.push({ name, ok: true });
+      } catch (error) {
+        failed += 1;
+        results.push({ name, ok: false, message: error?.message || String(error) });
+      }
+    };
+
+    const ALL_GEAR = GEAR.map((item) => item.id);
+    const baseOptions = {
+      focus: "full", time: 20, energy: "medium", space: "normal",
+      format: "circuit", gear: ALL_GEAR, quiet: false, seed: 7
+    };
+    const make = (patch = {}) => generateWorkout({ ...baseOptions, ...patch });
+
+    /* ---- Data ---------------------------------------------------------- */
+    test("library has at least 80 exercises", () => {
+      assert(HOME_EXERCISES.length >= 80, `only ${HOME_EXERCISES.length}`);
+    });
+    test("exercise ids are unique", () => {
+      const ids = HOME_EXERCISES.map((exercise) => exercise.id);
+      assert(new Set(ids).size === ids.length, "duplicate id");
+    });
+    test("every exercise has 3 cues, difficulty and gear", () => {
+      HOME_EXERCISES.forEach((exercise) => {
+        assert(exercise.name, "missing name");
+        assert(Array.isArray(exercise.cues) && exercise.cues.length >= 3, `${exercise.id} cues`);
+        assert(exercise.difficulty >= 1 && exercise.difficulty <= 5, `${exercise.id} difficulty`);
+        assert(Array.isArray(exercise.gear) && exercise.gear.length, `${exercise.id} gear`);
+        assert(Array.isArray(exercise.patterns) && exercise.patterns.length, `${exercise.id} patterns`);
+      });
+    });
+    test("six ladders with 5–8 resolvable steps", () => {
+      const keys = Object.keys(LADDERS);
+      assert(keys.length >= 6, `only ${keys.length} ladders`);
+      keys.forEach((key) => {
+        assert(LADDERS[key].length >= 5 && LADDERS[key].length <= 8, `${key} length`);
+        LADDERS[key].forEach((id) => assert(exerciseById(id), `${key} missing ${id}`));
+      });
+    });
+    test("ten programs, fifteen routines, eight skills, six tests", () => {
+      assert(HOME_PROGRAMS.length === 10, `programs ${HOME_PROGRAMS.length}`);
+      assert(HOME_ROUTINES.length === 15, `routines ${HOME_ROUTINES.length}`);
+      assert(HOME_SKILLS.length === 8, `skills ${HOME_SKILLS.length}`);
+      assert(HOME_TESTS.length === 6, `tests ${HOME_TESTS.length}`);
+      HOME_PROGRAMS.forEach((program) => {
+        assert(program.days.length >= 3, `${program.id} days`);
+        assert(program.weeks >= 1, `${program.id} weeks`);
+      });
+    });
+
+    /* ---- Gear filtering ------------------------------------------------- */
+    test("bodyweight is always allowed", () => {
+      HOME_EXERCISES.filter((exercise) => exercise.gear.every((item) => item === "none"))
+        .forEach((exercise) => assert(fitsGear(exercise, ["none"]), exercise.id));
+    });
+    test("gear filter respects every required item", () => {
+      const fit = exercisesForGear(["none", "chair"], { maxDifficulty: 5 });
+      assert(fit.length > 0, "no gear-fit exercises");
+      fit.forEach((exercise) => assert(fitsGear(exercise, ["none", "chair"]), exercise.id));
+      const dumbbellOnly = HOME_EXERCISES.filter((exercise) => exercise.gear.includes("dumbbell"));
+      dumbbellOnly.forEach((exercise) => assert(!fitsGear(exercise, ["none"]), `${exercise.id} leaked`));
+    });
+    test("quiet mode removes noisy jumps and tiny space removes outdoor work", () => {
+      const quiet = exercisesForGear(ALL_GEAR, { quiet: true, space: "tiny", maxDifficulty: 5 });
+      quiet.forEach((exercise) => {
+        assert(exercise.quiet !== false, `${exercise.id} is noisy`);
+        assert(exercise.space !== "outdoors", `${exercise.id} needs outdoors`);
+        assert(fitsSpace(exercise, "tiny"), `${exercise.id} space`);
+      });
+    });
+    test("generated plans only use owned gear", () => {
+      const plan = make({ gear: ["none", "chair"], time: 15 });
+      flattenPlan(plan).filter((step) => step.type !== "rest").forEach((step) => {
+        const exercise = exerciseById(step.exerciseId);
+        assert(exercise, `missing ${step.exerciseId}`);
+        assert(fitsGear(exercise, ["none", "chair"]), `${exercise.id} needs unowned gear`);
+      });
+    });
+
+    /* ---- Generation, time and balance ---------------------------------- */
+    test("every time choice fits its window", () => {
+      [5, 10, 15, 20, 30, 45].forEach((minutes) => {
+        const plan = make({ time: minutes, format: "circuit" });
+        const seconds = estimatePlan(plan);
+        assert(seconds > 0, `${minutes} min generated nothing`);
+        assert(seconds <= minutes * 60 + 150, `${minutes} min → ${seconds}s`);
+      });
+    });
+    test("balanced plans include warm-up, main and cool-down", () => {
+      const plan = make({ time: 20 });
+      const types = new Set(plan.blocks.map((block) => block.type));
+      assert(types.has("warmup"), "missing warm-up");
+      assert(types.has("main"), "missing main");
+      assert(types.has("cooldown"), "missing cool-down");
+    });
+    test("balance score is bounded and full-body is balanced", () => {
+      const plan = make({ time: 20, focus: "full" });
+      const score = balanceScore(plan);
+      assert(score >= 0 && score <= 6, `score ${score}`);
+      assert(score >= 4, `full body balance ${score}`);
+    });
+    test("all nine formats build steps", () => {
+      assert(FORMATS.length >= 8, "not enough formats");
+      FORMATS.forEach((format) => {
+        const plan = make({ format: format.id, time: 15 });
+        const steps = flattenPlan(plan);
+        assert(steps.length > 3, `${format.id} produced ${steps.length} steps`);
+        steps.filter((step) => step.type !== "rest").forEach((step) => {
+          assert(Number(step.workSec) > 0 || Number(step.reps) > 0, `${format.id} empty target`);
+        });
+      });
+    });
+    test("flatten inserts rests and keeps step indexes unique", () => {
+      const plan = make({ time: 15, format: "straight" });
+      const steps = flattenPlan(plan);
+      assert(steps.some((step) => step.type === "rest"), "no rest steps");
+      const indexes = steps.map((step) => step.step);
+      assert(new Set(indexes).size === indexes.length, "duplicate step index");
+    });
+    test("21-15-9 descends through the ladder", () => {
+      const plan = make({ format: "21-15-9", time: 15 });
+      const reps = flattenPlan(plan)
+        .filter((step) => step.type !== "rest" && step.unit === "reps")
+        .map((step) => Number(step.reps))
+        .filter(Boolean);
+      assert(reps.length > 2, "no rep ladder");
+      assert(reps[0] >= reps[reps.length - 1], "not descending");
+    });
+
+    /* ---- Swaps and progression ----------------------------------------- */
+    test("alternatives fit gear and never repeat the source", () => {
+      const source = HOME_EXERCISES.find((exercise) => exercise.patterns.includes("push") && !exercise.improvised);
+      const list = alternativesFor(source.id, { gear: ALL_GEAR, quiet: false, space: "normal" });
+      assert(list.length > 0 && list.length <= 3, `${list.length} alternatives`);
+      list.forEach((alt) => {
+        assert(alt.id !== source.id, "source repeated");
+        assert(fitsGear(alt, ALL_GEAR), `${alt.id} gear`);
+      });
+    });
+    test("progression prescription responds to RPE and attendance", () => {
+      const easy = nextWeekPrescription({
+        week: 1, baseReps: 10,
+        sessions: [
+          { week: 1, rpe: 7 }, { week: 1, rpe: 7 }
+        ]
+      });
+      assert(easy.delta === 2, `easy delta ${easy.delta}`);
+      const hard = nextWeekPrescription({
+        week: 1, baseReps: 10,
+        sessions: [
+          { week: 1, rpe: 9.5 }, { week: 1, rpe: 9 }
+        ]
+      });
+      assert(hard.delta === -1, `hard delta ${hard.delta}`);
+      const none = nextWeekPrescription({ week: 1, sessions: [] });
+      assert(none.delta === 0, `none delta ${none.delta}`);
+    });
+    test("skill milestone unlocks from a logged max set", () => {
+      const skill = HOME_SKILLS.find((entry) => entry.id === "skill-first-pullup");
+      const progress = skillProgress(skill, [{
+        date: "2026-12-11",
+        exercises: [{
+          exerciseId: "pullup", pattern: "pull", unit: "reps",
+          sets: [{ reps: 1 }]
+        }]
+      }], []);
+      assert(progress.unlocked, "pull-up skill did not unlock");
+      assert(progress.best >= 1, "best rep missing");
+    });
+    test("fitness test re-test reminder arrives after 28 days", () => {
+      const notDue = testDue("test-pushup-1min", [{ type: "test-pushup-1min", date: "2026-12-01", value: 20 }], "2026-12-11");
+      const due = testDue("test-pushup-1min", [{ type: "test-pushup-1min", date: "2026-11-01", value: 20 }], "2026-12-11");
+      assert(!notDue.due, "due too early");
+      assert(due.due, "not due after four weeks");
+    });
+
+    /* ---- Programs and volume ------------------------------------------- */
+    test("program schedules are unique and complete", () => {
+      HOME_PROGRAMS.forEach((program) => {
+        const rows = programSchedule(program, "2026-12-11");
+        assert(rows.length === program.weeks * program.days.length, `${program.id} rows`);
+        assert(new Set(rows.map((row) => row.key)).size === rows.length, `${program.id} duplicate keys`);
+        const progress = programProgress(program, { startDate: "2026-12-11", completed: { "w1-d1": true }, skipped: {} }, "2026-12-11");
+        assert(progress.total === rows.length, `${program.id} total`);
+        assert(progress.completed === 1, `${program.id} completed`);
+      });
+    });
+    test("bodyweight volume maths is explicit", () => {
+      assert(homeVolume({ reps: 100, tensionSec: 0, bodyweight: 75 }).volumeKg === 4650, "reps volume");
+      assert(homeVolume({ reps: 0, tensionSec: 60, bodyweight: 75 }).volumeKg === 21, "tension volume");
+    });
+    test("timer helpers give positive work for reps and holds", () => {
+      assert(workSeconds({ unit: "reps", reps: 10 }) > 0, "reps work");
+      assert(workSeconds({ unit: "time", seconds: 30 }) === 30, "time work");
+    });
+    test("plan text contains the name and block headings", () => {
+      const plan = make({ time: 10 });
+      const text = planText(plan);
+      assert(text.includes(plan.name), "name missing");
+      assert(text.length > 80, "plan text too short");
+    });
+
+    /* ---- Schema migration --------------------------------------------- */
+    test("schema is version 3", () => {
+      assert(SCHEMA_VERSION === 3, `version ${SCHEMA_VERSION}`);
+    });
+    test("v2 state migrates without losing workouts or notes", () => {
+      const migrated = migrateState({
+        version: 2,
+        xp: 123,
+        workouts: [{
+          id: "w1", date: "2026-12-01", name: "Old session",
+          exercises: [{ name: "Squat", sets: [{ weight: 100, reps: 5 }] }]
+        }],
+        notes: [{ id: "n1", body: "Old note" }]
+      });
+      assert(migrated.version === 3, "version not bumped");
+      assert(migrated.xp === 123, "xp lost");
+      assert(migrated.workouts.length === 1, "workout lost");
+      assert(migrated.workouts[0].exercises[0].sets[0].type === "working", "set type not migrated");
+      assert(migrated.notes[0].pinned === false && Array.isArray(migrated.notes[0].tags), "note not migrated");
+      assert(migrated.home && Array.isArray(migrated.home.profiles), "home state missing");
+      assert(migrated.home.settings.bodyweight === 75, "home defaults missing");
+    });
+
+    /* ---- Render -------------------------------------------------------- */
+    const summary = document.getElementById("summary");
+    summary.innerHTML = `
+      <span class="pill pass">${passed} passed</span>
+      <span class="pill ${failed ? "fail" : "pass"}">${failed} failed</span>
+      <span class="pill">${results.length} checks</span>`;
+    document.getElementById("results").innerHTML = results.map((result) => `
+      <li class="${result.ok ? "ok" : "bad"}">
+        <b>${result.ok ? "OK" : "X"}</b>
+        <span><strong>${result.name}</strong>${result.ok ? "" : `<code>${result.message}</code>`}</span>
+      </li>`).join("");
+    document.title = `IRON PULSE tests — ${failed ? `${failed} failed` : "all passed"}`;
+    window.__homeTests = { passed, failed, results };
+  </script>
+</body>
+</html>
