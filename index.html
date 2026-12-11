@@ -2,209 +2,1216 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0E0F11" />
-  <meta name="description" content="IRON PULSE — a loud little training log for lifts, sprints and progressive overload." />
-  <title>IRON PULSE — Train loud</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E0F11'/%3E%3Cpath d='M9 16h14M7 12v8M25 12v8M11 10v12M21 10v12' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230E0F11'/%3E%3Cpath d='M50 90h80M38 68v44M142 68v44M64 56v68M116 56v68' stroke='%23FF4A1C' stroke-width='14' stroke-linecap='square'/%3E%3C/svg%3E" />
-  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ==========================================================================
+       EDITING GUIDE (short version)
+       - Business name and city appear in the <title>, description, nav brand,
+         hero text and footer. Search for "VitaDraw" and "Johannesburg".
+       - Anything marked with * is a placeholder for you to replace.
+       - Test prices, marker counts, turnaround times, accreditations,
+         testimonials and contact details are all sample content.
+       - The booking form is a demo: it does not send or save anything.
+       - Colours live at the top of style.css.
+       - Icons are drawn in icons.js.
+       ========================================================================== -->
+
+  <title>VitaDraw Labs | Blood tests made clear — Johannesburg</title>
+  <meta
+    name="description"
+    content="Book blood tests in Johannesburg, prepare with confidence and understand your results in plain language. General information only — not medical advice."
+  />
+
+  <!-- Browser tab icon (a small blood droplet) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#F3F8F9" id="themeColorMeta" />
+
+  <!-- Social share preview tags.
+       NOTE: after you publish, replace https://example.com/ with your real
+       address. Some social platforms prefer a .png image instead of .svg. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VitaDraw Labs" />
+  <meta property="og:title" content="VitaDraw Labs — Clear answers from a simple blood test" />
+  <meta property="og:description" content="Book blood tests in Johannesburg, prepare properly and understand what your results mean in plain language." />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VitaDraw Labs — Clear answers from a simple blood test" />
+  <meta name="twitter:description" content="Blood tests made clear. Educational information only — not medical advice." />
+  <meta name="twitter:image" content="og-image.svg" />
+
+  <!-- Fonts: Fraunces for headlines, Inter for body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/views.css" />
-  <link rel="stylesheet" href="css/upgrade.css" />
-  <link rel="stylesheet" href="css/home.css" /></head>
-<body>
-  <a class="skip-link" href="#view">Skip to content</a>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-  <div class="splash" id="splash" aria-hidden="true">
-    <div class="splash-mark">
-      <span class="splash-bolt"><svg class="icon"><use href="#i-bolt"/></svg></span>
-      <span class="splash-word" aria-label="IRON PULSE">
-        <span>I</span><span>R</span><span>O</span><span>N</span><span class="splash-gap"></span><span>P</span><span>U</span><span>L</span><span>S</span><span>E</span>
-      </span>
-    </div>
-    <p class="splash-sub">Load the bar · log the truth</p>
-    <button class="splash-skip" type="button" data-splash-skip>Skip</button>
-    <div class="splash-progress"><span></span></div>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+
+  <!-- Sets the saved colour theme BEFORE the page paints, so there is no
+       white flash if you are using dark mode. -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var saved = localStorage.getItem("vitadraw-theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Loads the hand-drawn icon sprite immediately, before the page is drawn -->
+  <script src="icons.js"></script>
+
+  <!-- Thin reading-progress line at the very top of the window -->
+  <div class="progress-track" aria-hidden="true">
+    <span class="progress-fill" id="scrollProgress"></span>
   </div>
 
-  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
-    <symbol id="i-home-gym" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M8 15h8M9 13v4M15 13v4"/><path d="M7 14v2M17 14v2"/></symbol>
-    <symbol id="i-bodyweight" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><path d="M12 8v6M12 10 8 13M12 10l4 3M12 14l-3 6M12 14l3 6"/></symbol>
-    <symbol id="i-band" viewBox="0 0 24 24"><path d="M3 8c4-4 14-4 18 0"/><path d="M3 16c4 4 14 4 18 0"/><path d="M6 8v8M18 8v8"/></symbol>
-    <symbol id="i-kettlebell" viewBox="0 0 24 24"><path d="M9 8a3 3 0 0 1 6 0"/><path d="M8 8h8l2 6a5 5 0 0 1-5 6h-2a5 5 0 0 1-5-6l2-6Z"/></symbol>
-    <symbol id="i-pullup" viewBox="0 0 24 24"><path d="M3 4h18M6 4v4M18 4v4"/><circle cx="12" cy="9" r="2.2"/><path d="M12 11v6M12 12 8 8M12 12l4-4M12 17l-3 4M12 17l3 4"/></symbol>
-    <symbol id="i-chair" viewBox="0 0 24 24"><path d="M7 3v10h10M7 13v8M17 13v8M7 8h8"/><path d="M17 8v5"/></symbol>
-    <symbol id="i-backpack" viewBox="0 0 24 24"><path d="M7 8V6a5 5 0 0 1 10 0v2"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6M9 17h4"/></symbol>
-    <symbol id="i-towel" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 10h16M8 6v12"/></symbol>
-    <symbol id="i-rope" viewBox="0 0 24 24"><path d="M6 4c0 6 12 6 12 0M6 20c0-6 12-6 12 0M6 4v16M18 4v16"/></symbol>
-    <symbol id="i-mat" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 7v10M17 7v10"/></symbol>
-    <symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20V9"/></symbol>
-    <symbol id="i-jug" viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V9l2-3V3Z"/><path d="M9 12h6"/></symbol>
-    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V3h11v18"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1"/></symbol>
-    <symbol id="i-other" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h0M12 12v4"/></symbol>
-    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10"/></symbol>
-    <symbol id="i-sprint" viewBox="0 0 24 24"><path d="M5 19 10 9l4 3 5-8"/><path d="M15 4h5v5"/><path d="M3 21h18"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M13 16V7M18 16v-9"/></symbol>
-    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></symbol>
-    <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20H4v-7l8.5-8.5a4 4 0 0 1 2 2Z"/><path d="m6 18 2 2"/></symbol>
-    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/><path d="M7 8h0M17 8h0M7 12h0M17 12h0"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4.5-4-7.5-5-11-2 2-5 4-5 7-1-1-2-2-2-4-2 3-2 8 0 11 1.5 2.6 3 4 5 4Z"/><path d="M12 18c1.7 0 3-1.3 3-3 0-1.8-1.5-3.2-3-5-1 1.5-3 3-3 5 0 1.7 1.3 3 3 3Z"/></symbol>
-    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18M8 4l4 3 4-3M8 20l4-3 4 3"/></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/><path d="M12 14v4M8 21h8M10 18h4"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
-    <symbol id="i-progress" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 11 8-11 8V4Z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
-    <symbol id="i-skip" viewBox="0 0 24 24"><path d="m5 4 9 8-9 8V4ZM19 4v16"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
-    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4Z"/><path d="m14 5 3 3"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
-    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
-    <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
-    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4V9Z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
-    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4V9Z"/><path d="m17 9 5 6M22 9l-5 6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11Z"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="i-drag" viewBox="0 0 24 24"><path d="M8 5h0M16 5h0M8 12h0M16 12h0M8 19h0M16 19h0"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
-    <symbol id="i-weight" viewBox="0 0 24 24"><path d="M6 8h12l2 12H4L6 8Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></symbol>
-    <symbol id="i-target" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h0"/></symbol>
-    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
-    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4V4Z"/><path d="M20 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8V4Z"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="m9 3 6 6-3 1-3 6-1-4-3-1 4-3-1-4Z"/><path d="m9 15 5 5"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="m8 4-5 5 5 5"/></symbol>
-    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 9H9a5 5 0 0 0 0 10h6"/><path d="m16 4 5 5-5 5"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
-    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/><path d="M4 21h16"/></symbol>
-    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></symbol>
-    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 3v18M7 8 3 12l4 4M17 8l4 4-4 4"/></symbol>
-    <symbol id="i-install" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M9 19h6"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1.3-1.5 2.5M12 17h0"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 1 5"/><path d="M20 3v5h-5"/></symbol>
-    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
-    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6c2 0 3.7.6 5.1 1.5M22 12s-3.5 6-10 6c-2 0-3.7-.6-5.1-1.5"/><path d="m4 4 16 16"/></symbol>
-    <symbol id="i-lungs" viewBox="0 0 24 24"><path d="M12 3v7M8 8c-2 1-4 3-4 6v4h5v-6M16 8c2 1 4 3 4 6v4h-5v-6"/></symbol>
-    <symbol id="i-calendar-star" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m12 12 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4L12 12Z"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/></symbol>
-    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
-    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
-    <symbol id="i-muscle-chest" viewBox="0 0 24 24"><path d="M4 7c3-1 6-1 8 1 2-2 5-2 8-1v4c0 4-3 6-8 9-5-3-8-5-8-9V7Z"/><path d="M12 8v4"/></symbol>
-    <symbol id="i-muscle-back" viewBox="0 0 24 24"><path d="M12 3v18M7 5c-2 2-3 5-3 8 0 3 2 5 5 6M17 5c2 2 3 5 3 8 0 3-2 5-5 6"/><path d="M8 9h8"/></symbol>
-    <symbol id="i-muscle-legs" viewBox="0 0 24 24"><path d="M8 3h8l1 8-2 10h-3l-1-8-1 8H7L5 11l3-8Z"/><path d="M9 11h6"/></symbol>
-    <symbol id="i-muscle-shoulders" viewBox="0 0 24 24"><path d="M3 14c0-4 4-6 9-6s9 2 9 6"/><circle cx="12" cy="7" r="3"/><path d="M3 14v4M21 14v4"/></symbol>
-    <symbol id="i-muscle-arms" viewBox="0 0 24 24"><path d="M5 4v6c0 3 2 5 5 5h2M19 20v-6c0-3-2-5-5-5h-2"/><path d="M7 4h4M13 20h4"/></symbol>
-    <symbol id="i-muscle-core" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M12 3v18M6 9h12M6 15h12"/></symbol>
-    <symbol id="i-muscle-olympic" viewBox="0 0 24 24"><path d="M4 18h16M6 18V8M18 18V8M6 8h12"/><path d="M9 8V5M15 8V5"/><circle cx="9" cy="4" r="1.5"/><circle cx="15" cy="4" r="1.5"/></symbol>
-    <symbol id="i-muscle-carries" viewBox="0 0 24 24"><path d="M8 8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><path d="M4 10h3v10H4zM17 10h3v10h-3z"/><path d="M7 14h10"/></symbol>
-  </svg>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="app" id="app">
-    <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#/dashboard">
-        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-bolt"/></svg></span>
-        <span class="brand-type">IRON<br />PULSE</span>
+  <!-- ==========================================================================
+       1. MEDICAL NOTICE BANNER
+       Required safety text. You can restyle it, but please keep it visible.
+       ========================================================================== -->
+  <div class="notice" id="notice" role="region" aria-label="Important medical notice">
+    <div class="notice-inner">
+      <svg class="icon notice-icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <p>
+        <strong>Medical notice:</strong> This website is for general information only and is not medical advice.
+        Always speak to a qualified healthcare professional about your health.
+        <strong>In an emergency, call your local emergency number.</strong>
+      </p>
+      <button class="notice-close" id="noticeClose" type="button" aria-label="Dismiss medical notice">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. FROSTED NAVIGATION
+       The nav is "sticky": it floats with you as you scroll.
+       ========================================================================== -->
+  <div class="nav-wrap" id="navWrap">
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="VitaDraw Labs — back to top">
+        <span class="brand-mark">
+          <svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg>
+        </span>
+        <span class="brand-text">VitaDraw <span>Labs</span></span>
       </a>
-      <nav class="side-nav">
-        <a href="#/dashboard" data-nav="dashboard"><svg class="icon"><use href="#i-home"/></svg><span>Dashboard</span></a>
-        <a href="#/home" data-nav="home"><svg class="icon"><use href="#i-home-gym"/></svg><span>Home</span></a>
-        <a href="#/lift" data-nav="lift"><svg class="icon"><use href="#i-dumbbell"/></svg><span>Lift</span></a>
-        <a href="#/sprint" data-nav="sprint"><svg class="icon"><use href="#i-sprint"/></svg><span>Sprint</span></a>
-        <a href="#/stats" data-nav="stats"><svg class="icon"><use href="#i-chart"/></svg><span>Stats</span></a>
-        <a href="#/progress" data-nav="progress"><svg class="icon"><use href="#i-progress"/></svg><span>Progress</span></a>
-        <a href="#/programme" data-nav="programme"><svg class="icon"><use href="#i-calendar-star"/></svg><span>Programme</span></a>
-        <a href="#/timers" data-nav="timers"><svg class="icon"><use href="#i-timer"/></svg><span>Timers</span></a>
-        <a href="#/tools" data-nav="tools"><svg class="icon"><use href="#i-tools"/></svg><span>Tools</span></a>
-        <a href="#/library" data-nav="library"><svg class="icon"><use href="#i-library"/></svg><span>Library</span></a>
-        <a href="#/notes" data-nav="notes"><svg class="icon"><use href="#i-note"/></svg><span>Notes</span></a>
-        <a href="#/achievements" data-nav="achievements"><svg class="icon"><use href="#i-trophy"/></svg><span>Achievements</span></a>
-        <a href="#/year" data-nav="year"><svg class="icon"><use href="#i-calendar-star"/></svg><span>Year in Iron</span></a>
-        <a href="#/help" data-nav="help"><svg class="icon"><use href="#i-help"/></svg><span>Help</span></a>
-        <a href="#/settings" data-nav="settings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#tests">Tests</a>
+        <a class="nav-link" href="#prepare">Prepare</a>
+        <a class="nav-link" href="#results">Results</a>
+        <a class="nav-link" href="#faq">FAQ</a>
       </nav>
-      <div class="side-foot">
-        <div class="side-quote">TRAIN<br />LOUD.</div>
-        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-label="Cycle theme">
-          <svg class="icon icon-sun"><use href="#i-sun"/></svg>
-          <svg class="icon icon-moon"><use href="#i-moon"/></svg>
-          <svg class="icon icon-night"><use href="#i-snow"/></svg>
+
+      <div class="nav-actions">
+        <button
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          title="Switch to dark mode"
+        >
+          <svg class="icon theme-icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon theme-icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm nav-book" href="#book">
+          Book a test
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+
+        <button
+          class="icon-btn menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobilePanel"
+        >
+          <svg class="icon menu-icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon menu-icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
       </div>
-    </aside>
+    </header>
 
-    <div class="shell">
-      <header class="topbar" id="topbar">
-        <div class="topbar-title">
-          <span class="live-dot" aria-hidden="true"></span>
-          <h2 id="pageTitle">Dashboard</h2>
-        </div>
-        <div class="topbar-live" id="topbarLive" hidden></div>
-        <div class="topbar-actions">
-          <button class="top-action" type="button" data-command-open>
-            <svg class="icon"><use href="#i-search"/></svg>
-            <span>Jump to</span>
-            <kbd>Ctrl K</kbd>
-          </button>
-          <button class="icon-btn theme-toggle mobile-theme" data-theme-toggle type="button" aria-label="Cycle theme">
-            <svg class="icon icon-sun"><use href="#i-sun"/></svg>
-            <svg class="icon icon-moon"><use href="#i-moon"/></svg>
-          </button>
-          <a class="top-avatar" href="#/settings" aria-label="IP — open settings">IP</a>
-        </div>
-      </header>
-
-      <main class="view" id="view" tabindex="-1">
-        <div class="view-loading">
-          <span></span><span></span><span></span>
-        </div>
-      </main>
+    <!-- Mobile menu panel. "inert" keeps its links out of the tab order while
+         it is closed. script.js switches this when the menu opens. -->
+    <div class="mobile-panel" id="mobilePanel" inert aria-hidden="true">
+      <nav aria-label="Mobile">
+        <a class="mobile-link" href="#how">How it works</a>
+        <a class="mobile-link" href="#tests">Tests</a>
+        <a class="mobile-link" href="#prepare">Prepare for a test</a>
+        <a class="mobile-link" href="#results">Understand results</a>
+        <a class="mobile-link" href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary mobile-book" href="#book">
+        Book a test
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </a>
+      <p class="mobile-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+        Demo website — no health data is collected.
+      </p>
     </div>
-
-    <nav class="mobile-tabs" aria-label="Mobile navigation">
-      <a href="#/dashboard" data-nav="dashboard"><svg class="icon"><use href="#i-home"/></svg><span>Today</span></a>
-      <a href="#/home" data-nav="home"><svg class="icon"><use href="#i-home-gym"/></svg><span>Home</span></a>
-      <a href="#/lift" data-nav="lift"><svg class="icon"><use href="#i-dumbbell"/></svg><span>Lift</span></a>
-      <a href="#/sprint" data-nav="sprint"><svg class="icon"><use href="#i-sprint"/></svg><span>Sprint</span></a>
-      <a href="#/stats" data-nav="stats"><svg class="icon"><use href="#i-chart"/></svg><span>Stats</span></a>
-      <button type="button" data-command-open aria-label="More — open all sections">
-        <svg class="icon"><use href="#i-menu"/></svg><span>More</span>
-      </button>
-    </nav>
   </div>
 
-  <div id="timerDock" class="timer-dock" aria-live="off"></div>
-  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
-  <div id="modalRoot"></div>
-  <div id="paletteRoot"></div>
-  <div id="fxRoot" aria-hidden="true"></div>
-  <div id="tourRoot"></div>
+  <main id="main" tabindex="-1">
+    <!-- ==========================================================================
+         3. HERO
+         ========================================================================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+      <div class="blob blob-3" aria-hidden="true"></div>
 
-  <script type="module" src="js/main.js"></script>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Blood tests, without the mystery
+          </span>
+
+          <h1 id="hero-title">Clear answers from a <em>simple blood test.</em></h1>
+
+          <p class="hero-sub">
+            Book trusted lab tests in Johannesburg, prepare with confidence, and understand
+            every marker in plain language — with someone to call if you're unsure.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#book">
+              Book a test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn-ghost" href="#results">
+              <svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg>
+              Understand my results
+            </a>
+          </div>
+
+          <ul class="trust" aria-label="Sample trust points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>Accredited lab partners*</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Results in 24–48h*</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Private and secure*</li>
+          </ul>
+
+          <p class="fineprint">*Sample trust points for this demo. Please replace them with verified information before publishing.</p>
+        </div>
+
+        <!-- Decorative sample report. Values are fictional and clearly labelled. -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <span class="sample-pill">
+                <svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg>
+                Sample report
+              </span>
+              <span class="edu-tag">Educational preview</span>
+            </div>
+
+            <div class="drop-stage">
+              <svg class="drop-art" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="dropFill" x1="0" y1="0" x2="0.7" y2="1">
+                    <stop offset="0" stop-color="#F5FCFB"></stop>
+                    <stop offset="0.55" stop-color="#DFF3EF"></stop>
+                    <stop offset="1" stop-color="#BFE3DA"></stop>
+                  </linearGradient>
+                  <linearGradient id="dropStroke" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0E5A66"></stop>
+                    <stop offset="1" stop-color="#3E9AA5"></stop>
+                  </linearGradient>
+                </defs>
+
+                <circle class="ring ring-1" cx="160" cy="160" r="147"></circle>
+                <circle class="ring ring-2" cx="160" cy="160" r="121"></circle>
+
+                <g class="drop-body">
+                  <path
+                    class="drop-fill"
+                    d="M160 44c43 49 80 90 80 138a80 80 0 0 1-160 0c0-48 37-89 80-138Z"
+                  ></path>
+                  <ellipse class="drop-shine" cx="128" cy="132" rx="19" ry="33" transform="rotate(-24 128 132)"></ellipse>
+                  <path class="drop-pulse" d="M88 192h42l14-33 24 66 16-33h56"></path>
+                </g>
+
+                <circle class="dot dot-a" cx="252" cy="92" r="3"></circle>
+                <circle class="dot dot-b" cx="66" cy="218" r="2.4"></circle>
+                <circle class="dot dot-c" cx="238" cy="236" r="2"></circle>
+              </svg>
+
+              <div class="float-card float-a">
+                <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+                <span><strong>24–48h*</strong><span>Typical result time</span></span>
+              </div>
+
+              <div class="float-card float-b">
+                <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></span>
+                <span><strong>Home visits*</strong><span>Selected areas</span></span>
+              </div>
+            </div>
+
+            <div class="result-preview">
+              <div class="result-row">
+                <span>Haemoglobin</span>
+                <span class="badge-ok">Sample · in range</span>
+              </div>
+              <div class="range" aria-hidden="true">
+                <span class="range-dot"></span>
+              </div>
+              <div class="range-labels">
+                <span>Low</span>
+                <span>13.5–17.5 g/dL*</span>
+                <span>High</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="visual-note">Illustration with sample values — not a real result.</p>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#how" aria-label="Scroll to how it works">
+        <span>Scroll to explore</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+      </a>
+    </section>
+
+    <!-- ==========================================================================
+         4. HOW IT WORKS
+         - The line is drawn by script.js as you scroll.
+         - Each step lights up when the line reaches its icon.
+         - The four numbers are animated counters. They are placeholders:
+           change data-target="..." and the visible number, then replace the
+           note underneath with your real, verified figures.
+         ========================================================================== -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">How it works</span>
+          <h2 id="how-title">From booking to answers, in <em>four calm steps.</em></h2>
+          <p class="section-sub">
+            You don't need to know the medical jargon. We walk you through each step,
+            tell you what happens next, and keep the whole thing feeling simple.
+          </p>
+
+          <!-- Friendly reassurance line -->
+          <p class="calm-line">
+            <span class="calm-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-pulse"></use></svg>
+            </span>
+            <span><strong>Most blood draws take under 5 minutes.</strong> You can look away, ask questions, or pause whenever you need.</span>
+          </p>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <!-- The grey track and the coloured fill. script.js positions and draws it. -->
+          <div class="timeline-track" id="timelineTrack" aria-hidden="true">
+            <span class="timeline-fill" id="timelineFill"></span>
+            <span class="timeline-dot" id="timelineDot"></span>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <div class="step-marker">
+                <svg class="icon step-icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                <span class="step-num" aria-hidden="true">01</span>
+              </div>
+              <div class="step-body">
+                <h3>Book your test</h3>
+                <p class="step-text">Choose the test you need, then pick a clinic or a home visit and a time that suits you.</p>
+                <p class="expect">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  <span><strong>What to expect:</strong> a quick confirmation, plus a real person to ask if anything is unclear.</span>
+                </p>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-marker">
+                <svg class="icon step-icon" aria-hidden="true"><use href="#i-home"></use></svg>
+                <span class="step-num" aria-hidden="true">02</span>
+              </div>
+              <div class="step-body">
+                <h3>Visit or home collection</h3>
+                <p class="step-text">Come to a partner clinic, or choose a home visit in selected areas if you'd rather stay put.</p>
+                <p class="expect">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  <span><strong>What to expect:</strong> a short, gentle draw. Tell your collector if you feel nervous — you can pause at any time.</span>
+                </p>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-marker">
+                <svg class="icon step-icon" aria-hidden="true"><use href="#i-microscope"></use></svg>
+                <span class="step-num" aria-hidden="true">03</span>
+              </div>
+              <div class="step-body">
+                <h3>Lab analysis</h3>
+                <p class="step-text">Your sample goes to a partner laboratory, where it is checked and analysed with care.</p>
+                <p class="expect">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  <span><strong>What to expect:</strong> nothing for you to do. Your sample is handled securely while the lab does its work.</span>
+                </p>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-marker">
+                <svg class="icon step-icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>
+                <span class="step-num" aria-hidden="true">04</span>
+              </div>
+              <div class="step-body">
+                <h3>Get your results</h3>
+                <p class="step-text">Receive a clear report with your values, reference ranges and plain-language notes — no decoder ring needed.</p>
+                <p class="expect">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  <span><strong>What to expect:</strong> a reminder to review your results with a doctor, because only they can interpret them for you.</span>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Animated counters. All figures are placeholders. -->
+        <div class="stats-wrap">
+          <div class="stats-head">
+            <h3>The service, in numbers</h3>
+            <span class="stats-tag">Sample data</span>
+          </div>
+
+          <div class="stats-panel">
+            <div class="stats-grid" role="group" aria-label="Sample service figures">
+              <div class="stat">
+                <p class="stat-value">
+                  <span aria-hidden="true">
+                    <span class="counter" data-target="10000">10,000</span><span class="stat-suffix">+</span><span class="stat-star">*</span>
+                  </span>
+                  <span class="sr-only">10,000+ tests booked, placeholder figure</span>
+                </p>
+                <p class="stat-label">Tests booked</p>
+              </div>
+
+              <div class="stat">
+                <p class="stat-value">
+                  <span aria-hidden="true">
+                    <span class="counter" data-target="36">36</span><span class="stat-suffix">h</span><span class="stat-star">*</span>
+                  </span>
+                  <span class="sr-only">36 hours average turnaround, placeholder figure</span>
+                </p>
+                <p class="stat-label">Average turnaround</p>
+              </div>
+
+              <div class="stat">
+                <p class="stat-value">
+                  <span aria-hidden="true">
+                    <span class="counter" data-target="6">6</span><span class="stat-star">*</span>
+                  </span>
+                  <span class="sr-only">6 partner labs, placeholder figure</span>
+                </p>
+                <p class="stat-label">Partner labs</p>
+              </div>
+
+              <div class="stat">
+                <p class="stat-value">
+                  <span aria-hidden="true">
+                    <span class="counter" data-target="98">98</span><span class="stat-suffix">%</span><span class="stat-star">*</span>
+                  </span>
+                  <span class="sr-only">98 percent would recommend, placeholder figure</span>
+                </p>
+                <p class="stat-label">Would recommend</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="stats-note"><span aria-hidden="true">*</span>Placeholder figures, replace with real data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. POPULAR TESTS
+         - The filter buttons and search box are powered by section 9 of script.js.
+         - Each card has data-category and data-keywords for filtering.
+         - Every price, marker count and turnaround time is a placeholder (*).
+         ========================================================================== -->
+    <section class="tests" id="tests" aria-labelledby="tests-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Popular tests</span>
+          <h2 id="tests-title">Start with the test that <em>fits your question.</em></h2>
+          <p class="section-sub">
+            These are the tests people ask about most. Filter by category or search
+            for a name. If you are unsure, choose “Not sure yet” when you book and
+            a real person can help you decide.
+          </p>
+        </div>
+
+        <div class="test-toolbar">
+          <div class="filter-chips" role="group" aria-label="Filter tests by category">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All tests</button>
+            <button class="chip" type="button" data-filter="wellness" aria-pressed="false">Wellness</button>
+            <button class="chip" type="button" data-filter="heart" aria-pressed="false">Heart</button>
+            <button class="chip" type="button" data-filter="sugar" aria-pressed="false">Blood sugar</button>
+            <button class="chip" type="button" data-filter="hormones" aria-pressed="false">Hormones</button>
+            <button class="chip" type="button" data-filter="vitamins" aria-pressed="false">Vitamins</button>
+            <button class="chip" type="button" data-filter="women" aria-pressed="false">Women</button>
+            <button class="chip" type="button" data-filter="men" aria-pressed="false">Men</button>
+          </div>
+
+          <div class="test-search">
+            <label class="sr-only" for="testSearch">Search tests by name</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="testSearch" type="search" placeholder="Search tests…" autocomplete="off" />
+          </div>
+        </div>
+
+        <p class="tests-status" id="testsStatus" aria-live="polite">Showing all 8 sample tests.</p>
+
+        <ul class="test-grid" id="testGrid" aria-label="Popular blood tests">
+          <li class="test-card" data-category="wellness" data-keywords="full blood count fbc red cells white cells platelets anaemia tired">
+            <div class="test-card-top">
+              <span class="test-icon"><svg class="icon" aria-hidden="true"><use href="#i-tube"></use></svg></span>
+              <span class="test-cat">Wellness</span>
+            </div>
+            <h3>Full Blood Count</h3>
+            <p>A broad look at red cells, white cells and platelets — often a starting point when you feel tired or run down.</p>
+            <dl class="test-meta">
+              <div><dt>Markers</dt><dd>12<span class="ph">*</span></dd></div>
+              <div><dt>Results</dt><dd>24–48h<span class="ph">*</span></dd></div>
+              <div><dt>From</dt><dd>R___<span class="ph">*</span></dd></div>
+            </dl>
+            <a class="btn btn-ghost test-cta" href="#book" data-choose-test="Full Blood Count">
+              Choose this test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </li>
+
+          <li class="test-card" data-category="heart" data-keywords="lipid cholesterol triglycerides hdl ldl heart">
+            <div class="test-card-top">
+              <span class="test-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+              <span class="test-cat">Heart</span>
+            </div>
+            <h3>Lipid Profile</h3>
+            <p>Cholesterol and triglycerides — the group of numbers most often checked when people talk about heart health.</p>
+            <dl class="test-meta">
+              <div><dt>Markers</dt><dd>6<span class="ph">*</span></dd></div>
+              <div><dt>Results</dt><dd>24–48h<span class="ph">*</span></dd></div>
+              <div><dt>From</dt><dd>R___<span class="ph">*</span></dd></div>
+            </dl>
+            <a class="btn btn-ghost test-cta" href="#book" data-choose-test="Lipid Profile">
+              Choose this test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </li>
+
+          <li class="test-card" data-category="sugar" data-keywords="hba1c diabetes blood sugar glucose average">
+            <div class="test-card-top">
+              <span class="test-icon"><svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg></span>
+              <span class="test-cat">Blood sugar</span>
+            </div>
+            <h3>HbA1c</h3>
+            <p>An estimate of your average blood sugar over the past two to three months, from a single sample.</p>
+            <dl class="test-meta">
+              <div><dt>Markers</dt><dd>1<span class="ph">*</span></dd></div>
+              <div><dt>Results</dt><dd>24–48h<span class="ph">*</span></dd></div>
+              <div><dt>From</dt><dd>R___<span class="ph">*</span></dd></div>
+            </dl>
+            <a class="btn btn-ghost test-cta" href="#book" data-choose-test="HbA1c">
+              Choose this test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </li>
+
+          <li class="test-card" data-category="hormones" data-keywords="thyroid tsh t3 t4 energy weight mood">
+            <div class="test-card-top">
+              <span class="test-icon"><svg class="icon" aria-hidden="true"><use href="#i-microscope"></use></svg></span>
+              <span class="test-cat">Hormones</span>
+            </div>
+            <h3>Thyroid Function</h3>
+            <p>TSH and related hormones that help explain changes in energy, weight and mood.</p>
+            <dl class="test-meta">
+              <div><dt>Markers</dt><dd>3<span class="ph">*</span></dd></div>
+              <div><dt>Results</dt><dd>24–48h<span class="ph">*</span></dd></div>
+              <div><dt>From</dt><dd>R___<span class="ph">*</span></dd></div>
+            </dl>
+            <a class="btn btn-ghost test-cta" href="#book" data-choose-test="Thyroid Function">
+              Choose this test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </li>
+
+          <li class="test-card" data-category="vitamins" data-keywords="vitamin d bone muscle immune sunshine supplement">
+            <div class="test-card-top">
+              <span class="test-icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></span>
+              <span class="test-cat">Vitamins</span>
+            </div>
+            <h3>Vitamin D</h3>
+            <p>Checks a nutrient that supports bones, muscles and the immune system — useful if you get little sun.</p>
+            <dl class="test-meta">
+              <div><dt>Markers</dt><dd>1<span class="ph">*</span></dd></div>
+              <div><dt>Results</dt><dd>24–48h<span class="ph">*</span></dd></div>
+              <div><dt>From</dt><dd>R___<span class="ph">*</span></dd></div>
+            </dl>
+            <a class="btn btn-ghost test-cta" href="#book" data-choose-test="Vitamin D">
+              Choose this test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </li>
+
+          <li class="test-card" data-category="vitamins" data-keywords="iron ferritin anaemia tired low energy stores">
+            <div class="test-card-top">
+              <span class="test-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg></span>
+              <span class="test-cat">Vitamins</span>
+            </div>
+            <h3>Iron &amp; Ferritin</h3>
+            <p>Looks at iron levels and your body's iron stores — a common thing to check when tiredness lingers.</p>
+            <dl class="test-meta">
+              <div><dt>Markers</dt><dd>2<span class="ph">*</span></dd></div>
+              <div><dt>Results</dt><dd>24–48h<span class="ph">*</span></dd></div>
+              <div><dt>From</dt><dd>R___<span class="ph">*</span></dd></div>
+            </dl>
+            <a class="btn btn-ghost test-cta" href="#book" data-choose-test="Iron &amp; Ferritin">
+              Choose this test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </li>
+
+          <li class="test-card" data-category="women" data-keywords="female hormone panel oestrogen progesterone cycle fertility menopause women">
+            <div class="test-card-top">
+              <span class="test-icon"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span>
+              <span class="test-cat">Women</span>
+            </div>
+            <h3>Female Hormone Panel</h3>
+            <p>A group of hormones that can be checked for questions about cycles, fertility and menopause.</p>
+            <dl class="test-meta">
+              <div><dt>Markers</dt><dd>6<span class="ph">*</span></dd></div>
+              <div><dt>Results</dt><dd>24–48h<span class="ph">*</span></dd></div>
+              <div><dt>From</dt><dd>R___<span class="ph">*</span></dd></div>
+            </dl>
+            <a class="btn btn-ghost test-cta" href="#book" data-choose-test="Female Hormone Panel">
+              Choose this test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </li>
+
+          <li class="test-card" data-category="men" data-keywords="testosterone male hormone energy mood libido men">
+            <div class="test-card-top">
+              <span class="test-icon"><svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg></span>
+              <span class="test-cat">Men</span>
+            </div>
+            <h3>Testosterone Panel</h3>
+            <p>Total and free testosterone, often checked alongside questions about energy, mood and libido.</p>
+            <dl class="test-meta">
+              <div><dt>Markers</dt><dd>2<span class="ph">*</span></dd></div>
+              <div><dt>Results</dt><dd>24–48h<span class="ph">*</span></dd></div>
+              <div><dt>From</dt><dd>R___<span class="ph">*</span></dd></div>
+            </dl>
+            <a class="btn btn-ghost test-cta" href="#book" data-choose-test="Testosterone Panel">
+              Choose this test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </li>
+        </ul>
+
+        <p class="tests-empty" id="testsEmpty" hidden>
+          No tests match that search. Try a different word, or choose
+          <button class="link-btn" type="button" id="testsReset">show all tests</button>.
+        </p>
+
+        <p class="section-note">
+          <span class="ph">*</span>Sample test details. Prices, marker counts and turnaround
+          times are placeholders — replace them with your verified information before publishing.
+          Reference ranges differ between laboratories.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. PREPARE FOR A TEST
+         - Tabs switch the guidance panel (section 10 of script.js).
+         - The checklist is a simple, private tool. Nothing is saved or sent.
+         ========================================================================== -->
+    <section class="prepare" id="prepare" aria-labelledby="prepare-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Prepare with confidence</span>
+          <h2 id="prepare-title">A little preparation makes the <em>whole visit easier.</em></h2>
+          <p class="section-sub">
+            Choose the kind of test you are having. You will see the usual preparation
+            in plain language, plus a short checklist you can tick off at home.
+          </p>
+        </div>
+
+        <div class="prepare-grid">
+          <div class="prep-card">
+            <h3>What are you preparing for?</h3>
+
+            <div class="prep-tabs" role="tablist" aria-label="Preparation by test type">
+              <button class="prep-tab is-active" id="prepTab-fasting" type="button" role="tab" aria-selected="true" aria-controls="prepPanel-fasting" data-prep="fasting">Fasting test</button>
+              <button class="prep-tab" id="prepTab-thyroid" type="button" role="tab" aria-selected="false" aria-controls="prepPanel-thyroid" data-prep="thyroid" tabindex="-1">Thyroid</button>
+              <button class="prep-tab" id="prepTab-vitamins" type="button" role="tab" aria-selected="false" aria-controls="prepPanel-vitamins" data-prep="vitamins" tabindex="-1">Vitamins &amp; iron</button>
+              <button class="prep-tab" id="prepTab-hormones" type="button" role="tab" aria-selected="false" aria-controls="prepPanel-hormones" data-prep="hormones" tabindex="-1">Hormones</button>
+              <button class="prep-tab" id="prepTab-general" type="button" role="tab" aria-selected="false" aria-controls="prepPanel-general" data-prep="general" tabindex="-1">Not sure</button>
+            </div>
+
+            <div class="prep-panels">
+              <div class="prep-panel" id="prepPanel-fasting" role="tabpanel" aria-labelledby="prepTab-fasting" tabindex="0">
+                <h4>Fasting blood test</h4>
+                <p class="prep-intro">Usually used for glucose, cholesterol and some other tests. Always follow the instructions that come with your booking.</p>
+                <ul class="prep-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Fast for <strong>8–12 hours</strong> before the draw, unless your lab tells you otherwise.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg><span>Water is normally fine — sip it normally so the draw is easier.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>Ask your doctor or pharmacist about your usual medicines before skipping anything.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Book a morning slot if you can — it makes the fasting window easier.</span></li>
+                </ul>
+              </div>
+
+              <div class="prep-panel" id="prepPanel-thyroid" role="tabpanel" aria-labelledby="prepTab-thyroid" tabindex="0" hidden>
+                <h4>Thyroid test</h4>
+                <p class="prep-intro">Thyroid tests often do not need fasting, but timing and medication can matter.</p>
+                <ul class="prep-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>A morning appointment is often preferred. No fasting is usually needed.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>Tell the collector about thyroid medicine, supplements or recent scans.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Ask your lab whether to pause biotin supplements before the test.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Bring your test request form or booking reference if you have one.</span></li>
+                </ul>
+              </div>
+
+              <div class="prep-panel" id="prepPanel-vitamins" role="tabpanel" aria-labelledby="prepTab-vitamins" tabindex="0" hidden>
+                <h4>Vitamin and iron tests</h4>
+                <p class="prep-intro">Most vitamin and iron tests do not need fasting, but supplements are worth mentioning.</p>
+                <ul class="prep-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg><span>No fasting is usually needed for vitamin D.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg><span>Tell the collector about iron, vitamin or multivitamin supplements you take.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg><span>Drink water beforehand — it can make the vein easier to find.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Ask your doctor whether any supplement should be paused before testing.</span></li>
+                </ul>
+              </div>
+
+              <div class="prep-panel" id="prepPanel-hormones" role="tabpanel" aria-labelledby="prepTab-hormones" tabindex="0" hidden>
+                <h4>Hormone tests</h4>
+                <p class="prep-intro">Hormone levels can change during the day and across a cycle, so timing may be important.</p>
+                <ul class="prep-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Morning appointments are often preferred for hormone tests.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>For cycle-related tests, ask your doctor which day of your cycle to book.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>Tell the collector about contraceptives, HRT or hormone medication.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Follow any specific instructions on your request form.</span></li>
+                </ul>
+              </div>
+
+              <div class="prep-panel" id="prepPanel-general" role="tabpanel" aria-labelledby="prepTab-general" tabindex="0" hidden>
+                <h4>Not sure what you need?</h4>
+                <p class="prep-intro">That is completely normal. Start with these basics, and ask us when you book.</p>
+                <ul class="prep-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg><span>Drink water and eat normally, unless your booking says to fast.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>Bring a list of your medicines and supplements.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>Bring your ID and medical aid details if you use them<span class="ph">*</span>.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span>Call ahead if you have a question — it is better than guessing.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="prep-disclaimer">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span>General guidance only. Always follow the instructions from your laboratory or doctor, especially if you take medicine or have a health condition.</span>
+            </p>
+          </div>
+
+          <aside class="checklist" aria-labelledby="checklist-title">
+            <div class="checklist-head">
+              <h3 id="checklist-title">Your 5-minute checklist</h3>
+              <span class="checklist-count" id="prepProgress" aria-live="polite">0 of 6 ticked</span>
+            </div>
+            <p class="checklist-sub">Tick these off before you leave. Nothing is saved or sent.</p>
+
+            <ul class="checklist-items">
+              <li><label><input class="prep-check" type="checkbox" /> <span>I know where to go and what time to arrive.</span></label></li>
+              <li><label><input class="prep-check" type="checkbox" /> <span>I have my ID and medical aid details<span class="ph">*</span>.</span></label></li>
+              <li><label><input class="prep-check" type="checkbox" /> <span>I have a list of my medicines and supplements.</span></label></li>
+              <li><label><input class="prep-check" type="checkbox" /> <span>I know whether I need to fast, and I have planned around it.</span></label></li>
+              <li><label><input class="prep-check" type="checkbox" /> <span>I have had water and something to eat if I am allowed.</span></label></li>
+              <li><label><input class="prep-check" type="checkbox" /> <span>I will tell the collector if I feel nervous or faint.</span></label></li>
+            </ul>
+
+            <button class="link-btn checklist-reset" type="button" id="prepReset">Reset checklist</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. UNDERSTAND RESULTS
+         Educational glossary. No ranges are given on purpose: ranges differ
+         between labs, and only a clinician can interpret a result for a person.
+         ========================================================================== -->
+    <section class="results" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Understand your results</span>
+          <h2 id="results-title">Plain-language notes for the <em>numbers on your report.</em></h2>
+          <p class="section-sub">
+            Your report lists a value and a reference range. Here is what some common
+            markers are looking at. This is general education — not a diagnosis.
+          </p>
+        </div>
+
+        <div class="results-grid">
+          <div class="glossary">
+            <details class="gloss">
+              <summary><span>Haemoglobin</span><span class="gloss-hint">Oxygen</span></summary>
+              <div class="gloss-body"><p>The part of red blood cells that carries oxygen around your body. A low value can be one clue in anaemia, but your doctor looks at the whole picture.</p></div>
+            </details>
+            <details class="gloss">
+              <summary><span>HbA1c</span><span class="gloss-hint">Blood sugar</span></summary>
+              <div class="gloss-body"><p>An estimate of your average blood sugar over the past two to three months. It is different from a single glucose reading taken on the day.</p></div>
+            </details>
+            <details class="gloss">
+              <summary><span>LDL cholesterol</span><span class="gloss-hint">Heart</span></summary>
+              <div class="gloss-body"><p>Often called “bad” cholesterol because higher levels are linked with heart risk. Your doctor considers it alongside HDL, triglycerides and your overall health.</p></div>
+            </details>
+            <details class="gloss">
+              <summary><span>TSH</span><span class="gloss-hint">Thyroid</span></summary>
+              <div class="gloss-body"><p>A hormone from the brain that tells the thyroid how hard to work. It is usually the first thyroid test, and results are read together with symptoms and other tests.</p></div>
+            </details>
+            <details class="gloss">
+              <summary><span>Ferritin</span><span class="gloss-hint">Iron stores</span></summary>
+              <div class="gloss-body"><p>A rough measure of how much iron your body has stored. It can be low when iron is low, but it also rises with inflammation, so context matters.</p></div>
+            </details>
+            <details class="gloss">
+              <summary><span>Vitamin D</span><span class="gloss-hint">Bone &amp; muscle</span></summary>
+              <div class="gloss-body"><p>A nutrient that helps your body absorb calcium and supports bones and muscles. Levels are affected by sun exposure, diet and supplements.</p></div>
+            </details>
+            <details class="gloss">
+              <summary><span>Creatinine</span><span class="gloss-hint">Kidneys</span></summary>
+              <div class="gloss-body"><p>A waste product that healthy kidneys filter out. It is used as one part of checking kidney function, together with other values and your history.</p></div>
+            </details>
+            <details class="gloss">
+              <summary><span>ALT</span><span class="gloss-hint">Liver</span></summary>
+              <div class="gloss-body"><p>An enzyme found mostly in the liver. It can rise when liver cells are irritated, but the cause needs to be looked at by a clinician.</p></div>
+            </details>
+          </div>
+
+          <aside class="range-card" aria-labelledby="range-title">
+            <span class="range-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+            <h3 id="range-title">How to read your report</h3>
+            <ol class="range-steps">
+              <li><strong>Find your value.</strong> This is the number measured from your sample.</li>
+              <li><strong>Compare the range.</strong> The report shows the range used by that laboratory.</li>
+              <li><strong>Look at the whole picture.</strong> One number rarely tells the full story. Ask your doctor what it means for you.</li>
+            </ol>
+            <p class="range-note">
+              <span class="ph">*</span>Reference ranges vary by laboratory, age, sex and method.
+              Your report's range is the one that applies to your sample.
+            </p>
+            <a class="btn btn-primary range-cta" href="#book">
+              Book a test
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </aside>
+        </div>
+
+        <p class="section-note">
+          Educational information only. Do not use this page to diagnose or treat yourself.
+          Speak to a qualified healthcare professional about your results.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. WHY US
+         All claims marked with * are placeholders for the business to verify.
+         ========================================================================== -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Why VitaDraw</span>
+          <h2 id="why-title">Calm, careful and <em>easy to understand.</em></h2>
+          <p class="section-sub">
+            A blood test can feel like a small thing or a big thing, depending on the day.
+            Either way, you should know what is happening and who to ask.
+          </p>
+        </div>
+
+        <ul class="why-grid">
+          <li class="why-card">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <h3>Accredited partners<span class="ph">*</span></h3>
+            <p>Your sample is handled by partner laboratories. Replace this line with your real accreditation details before publishing.</p>
+          </li>
+          <li class="why-card">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+            <h3>Gentle, unhurried draws</h3>
+            <p>Tell your collector if you are nervous. You can look away, ask questions or pause — there is no rush.</p>
+          </li>
+          <li class="why-card">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+            <h3>Reports in plain language</h3>
+            <p>Your values come with reference ranges and short notes, so the report is easier to read before you see your doctor.</p>
+          </li>
+          <li class="why-card">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+            <h3>A real person to ask<span class="ph">*</span></h3>
+            <p>A phone number and email address you can actually reach. Replace these demo contact details with your own.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. SAMPLE TESTIMONIALS (carousel)
+         Every quote, name and rating here is fictional sample content. Replace it
+         with real, permissioned testimonials before publishing.
+         ========================================================================== -->
+    <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">In their words</span>
+          <h2 id="testimonials-title">What a calm visit <em>can feel like.</em></h2>
+          <p class="section-sub">
+            These are sample testimonials for the demo. They are not real patient
+            stories, and no health details are included.
+          </p>
+        </div>
+
+        <div class="carousel" id="testimonialCarousel" aria-roledescription="carousel" aria-label="Sample testimonials">
+          <div class="carousel-viewport">
+            <ul class="carousel-track" id="carouselTrack">
+              <li class="testimonial" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                <div class="testimonial-stars" aria-hidden="true">
+                  <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+                </div>
+                <blockquote>
+                  <p>“I was nervous about the needle, but the collector explained everything first. It was over before I had time to worry.”</p>
+                </blockquote>
+                <p class="testimonial-by"><strong>Naledi M.</strong><span>Randburg · Sample testimonial<span class="ph">*</span></span></p>
+              </li>
+
+              <li class="testimonial" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                <div class="testimonial-stars" aria-hidden="true">
+                  <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+                </div>
+                <blockquote>
+                  <p>“The report was much easier to read than I expected. I still took it to my doctor, but at least I understood the words.”</p>
+                </blockquote>
+                <p class="testimonial-by"><strong>Pieter v. d. M.</strong><span>Sandton · Sample testimonial<span class="ph">*</span></span></p>
+              </li>
+
+              <li class="testimonial" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                <div class="testimonial-stars" aria-hidden="true">
+                  <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+                </div>
+                <blockquote>
+                  <p>“Booking was simple, and someone phoned me back when I had a question about fasting. That made the morning much less stressful.”</p>
+                </blockquote>
+                <p class="testimonial-by"><strong>Aisha K.</strong><span>Rosebank · Sample testimonial<span class="ph">*</span></span></p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="carouselPrev" type="button" aria-label="Previous testimonial">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <div class="carousel-dots" id="carouselDots" role="group" aria-label="Choose a testimonial">
+              <button class="carousel-dot is-active" type="button" data-slide="0" aria-label="Show testimonial 1" aria-current="true"></button>
+              <button class="carousel-dot" type="button" data-slide="1" aria-label="Show testimonial 2"></button>
+              <button class="carousel-dot" type="button" data-slide="2" aria-label="Show testimonial 3"></button>
+            </div>
+            <button class="carousel-btn" id="carouselNext" type="button" aria-label="Next testimonial">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+
+          <p class="sr-only" id="carouselStatus" aria-live="polite">Testimonial 1 of 3</p>
+          <p class="section-note carousel-note"><span class="ph">*</span>Fictional sample testimonials. Replace with real, permissioned quotes before publishing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         10. FAQ
+         Native <details> elements work without JavaScript and are keyboard friendly.
+         ========================================================================== -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Common questions</span>
+          <h2 id="faq-title">The things people <em>usually ask.</em></h2>
+          <p class="section-sub">
+            Short answers, in plain language. If your question is not here, ask us
+            when you book.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need to fast before a blood test?</summary>
+            <div class="faq-body"><p>Only some tests need fasting — for example glucose and cholesterol tests. Your booking confirmation should say. If it does not, ask the lab before you skip a meal.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does a blood draw hurt?</summary>
+            <div class="faq-body"><p>Most people feel a quick scratch or pinch, and the draw usually takes under five minutes. Tell your collector if you are nervous, if you have fainted before, or if you need to pause.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How soon will I get my results?</summary>
+            <div class="faq-body"><p>Turnaround depends on the test and the laboratory. The sample figure on this demo is 24–48 hours<span class="ph">*</span>. Your real booking should give you a clear, verified timeframe.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I book a home visit?</summary>
+            <div class="faq-body"><p>Home collection may be available in selected areas<span class="ph">*</span>. Choose “Home visit” on the booking form and we will confirm whether your area is covered.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Will you tell me if something is wrong?</summary>
+            <div class="faq-body"><p>We can give you your results and general information, but we cannot diagnose you. Only a qualified healthcare professional can interpret your results and advise on treatment. Please take your report to your doctor.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is my information private?</summary>
+            <div class="faq-body"><p>This demo does not collect or store any personal or health information. A real service would need a proper privacy policy explaining how your data is used, stored and shared. See the privacy placeholder below.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Are the prices and reviews on this page real?</summary>
+            <div class="faq-body"><p>No. This is a demonstration website. Prices, figures, accreditations and testimonials are marked with an asterisk<span class="ph">*</span> and must be replaced with verified information before publishing.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         11. BOOKING FORM (demo only)
+         This form deliberately does not send or save anything. script.js shows a
+         confirmation message and explains that it is a demo.
+         ========================================================================== -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="container book-grid">
+        <div class="book-copy">
+          <span class="section-kicker">Book a test</span>
+          <h2 id="book-title">Ready when <em>you are.</em></h2>
+          <p class="section-sub">
+            Tell us what you need and when suits you. In a real service, a person
+            would confirm your booking and send preparation instructions.
+          </p>
+
+          <ul class="book-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Choose a clinic visit or a home collection<span class="ph">*</span></span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Get clear preparation notes before you go</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Ask questions before the draw — no rush</span></li>
+          </ul>
+
+          <div class="book-demo-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+            <p><strong>Demo only.</strong> This form does not send, save or share anything. Please do not enter real health information.</p>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <form class="book-form" id="bookForm" onsubmit="return false">
+            <div class="form-row">
+              <div class="field">
+                <label for="bookName">Full name</label>
+                <input id="bookName" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <label for="bookPhone">Phone number</label>
+                <input id="bookPhone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 082 000 0000" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bookEmail">Email address</label>
+              <input id="bookEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="bookTest">Which test?</label>
+                <select id="bookTest" name="test" required>
+                  <option value="">Please choose…</option>
+                  <option>Full Blood Count</option>
+                  <option>Lipid Profile</option>
+                  <option>HbA1c</option>
+                  <option>Thyroid Function</option>
+                  <option>Vitamin D</option>
+                  <option>Iron &amp; Ferritin</option>
+                  <option>Female Hormone Panel</option>
+                  <option>Testosterone Panel</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bookWhere">Where?</label>
+                <select id="bookWhere" name="where" required>
+                  <option value="">Please choose…</option>
+                  <option>Partner clinic*</option>
+                  <option>Home visit (selected areas)*</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="bookDate">Preferred date</label>
+                <input id="bookDate" name="date" type="date" required />
+              </div>
+              <div class="field">
+                <label for="bookTime">Preferred time</label>
+                <select id="bookTime" name="time" required>
+                  <option value="">Please choose…</option>
+                  <option>Morning (08:00–11:00)</option>
+                  <option>Midday (11:00–14:00)</option>
+                  <option>Afternoon (14:00–16:30)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bookArea">Suburb or area</label>
+              <input id="bookArea" name="area" type="text" autocomplete="address-level2" placeholder="e.g. Rosebank" required />
+            </div>
+
+            <div class="field">
+              <label for="bookNotes">Anything we should know? <span class="optional">(optional)</span></label>
+              <textarea id="bookNotes" name="notes" rows="3" placeholder="For example: I feel nervous around needles. Please do not include medical details."></textarea>
+            </div>
+
+            <div class="consent">
+              <label for="bookConsent">
+                <input id="bookConsent" name="consent" type="checkbox" required />
+                <span>I understand this is a demo website and that nothing I type here is sent or saved.</span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary book-submit" type="submit">
+              Request a booking
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+
+            <p class="form-fineprint">
+              <span class="ph">*</span>Demo details. Replace this form with a real, secure
+              booking system before collecting personal or health information.
+            </p>
+          </form>
+
+          <div class="book-success" id="bookSuccess" role="status" tabindex="-1" hidden>
+            <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <h3>This is where a confirmation would appear.</h3>
+            <p>Nothing was sent or saved, because this is a demonstration website. In a real service, you would receive an email or SMS to confirm your booking.</p>
+            <button class="btn btn-ghost" type="button" id="bookAgain">Try the demo again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         12. PRIVACY PLACEHOLDER
+         Replace this whole section with your real privacy policy before launch.
+         ========================================================================== -->
+    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="privacy-card">
+          <span class="privacy-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <div>
+            <span class="section-kicker">Privacy</span>
+            <h2 id="privacy-title">Your information, handled with care.</h2>
+            <p>
+              <strong>Placeholder privacy notice.</strong> This demonstration website does not
+              collect, send or store personal or health information. There is no database,
+              no analytics and no booking backend connected to this page.
+            </p>
+            <p>
+              Before publishing a real service, replace this section with a proper privacy
+              policy. It should explain what you collect, why you collect it, how long you
+              keep it, who you share it with, and how someone can ask to see or delete their
+              information. In South Africa, remember to address POPIA requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       13. FOOTER
+       The medical disclaimer here is permanent and should stay visible.
+       ========================================================================== -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="#top" aria-label="VitaDraw Labs — back to top">
+          <span class="brand-mark">
+            <svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg>
+          </span>
+          <span class="brand-text">VitaDraw <span>Labs</span></span>
+        </a>
+        <p>Blood tests made clear. A demonstration website for a fictional Johannesburg lab.</p>
+        <p class="footer-demo">Demo site — replace all placeholder details before publishing.</p>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#tests">Popular tests</a></li>
+          <li><a href="#prepare">Prepare for a test</a></li>
+          <li><a href="#results">Understand results</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#book">Book a test</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col" aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Contact (placeholder<span class="ph">*</span>)</h2>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span>+27 __ ___ ____</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>hello@example.com</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Johannesburg, South Africa</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Mon–Fri, 08:00–16:30<span class="ph">*</span></span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Important</h2>
+        <ul>
+          <li><a href="#privacy">Privacy placeholder</a></li>
+          <li><a href="#book">Book a test</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-disclaimer" role="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <p>
+          <strong>Medical disclaimer:</strong> VitaDraw Labs is a fictional demonstration
+          website. The information here is general education only and is not medical advice,
+          diagnosis or treatment. Always speak to a qualified healthcare professional about
+          your health. <strong>In an emergency, call your local emergency number.</strong>
+          Figures, prices, turnaround times, accreditations and testimonials marked with
+          <span class="ph">*</span> are placeholders, not real claims.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> VitaDraw Labs. Demo project.</p>
+      <p>Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
 </body>
 </html>
